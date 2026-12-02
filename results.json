@@ -1,0 +1,230 @@
+{
+  "config": {
+    "mode": "FINAL",
+    "size": "WIDE",
+    "arch": {
+      "d_model": 512,
+      "h": 8,
+      "d_ff": 2048,
+      "N": 4
+    },
+    "flags": {
+      "pre_ln": true,
+      "tie": true,
+      "geglu": true,
+      "label_smoothing": 0.1
+    },
+    "seed": 42,
+    "train_pairs": 60000,
+    "warmup_steps": 800
+  },
+  "param_counts": {
+    "total": 46040704,
+    "non_embedding": 37848704,
+    "tied": true,
+    "size": "WIDE"
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "step": 343,
+      "dev_bleu": 0.14,
+      "train_loss": 7.7046,
+      "epoch_min": 1.75,
+      "tok_per_sec": 10511.0
+    },
+    {
+      "epoch": 2,
+      "step": 686,
+      "dev_bleu": 2.67,
+      "train_loss": 5.3533,
+      "epoch_min": 2.09,
+      "tok_per_sec": 9864.0
+    },
+    {
+      "epoch": 3,
+      "step": 1029,
+      "dev_bleu": 5.6,
+      "train_loss": 4.6088,
+      "epoch_min": 2.06,
+      "tok_per_sec": 15772.0
+    },
+    {
+      "epoch": 4,
+      "step": 1372,
+      "dev_bleu": 10.37,
+      "train_loss": 4.0485,
+      "epoch_min": 1.77,
+      "tok_per_sec": 17913.0
+    },
+    {
+      "epoch": 5,
+      "step": 1715,
+      "dev_bleu": 12.86,
+      "train_loss": 3.6156,
+      "epoch_min": 1.97,
+      "tok_per_sec": 18042.0
+    },
+    {
+      "epoch": 6,
+      "step": 2058,
+      "dev_bleu": 13.88,
+      "train_loss": 3.2924,
+      "epoch_min": 2.14,
+      "tok_per_sec": 15397.0
+    },
+    {
+      "epoch": 7,
+      "step": 2401,
+      "dev_bleu": 14.09,
+      "train_loss": 3.037,
+      "epoch_min": 1.77,
+      "tok_per_sec": 18195.0
+    },
+    {
+      "epoch": 8,
+      "step": 2744,
+      "dev_bleu": 14.75,
+      "train_loss": 2.8182,
+      "epoch_min": 2.21,
+      "tok_per_sec": 16572.0
+    },
+    {
+      "epoch": 9,
+      "step": 3087,
+      "dev_bleu": 14.07,
+      "train_loss": 2.6342,
+      "epoch_min": 2.08,
+      "tok_per_sec": 17293.0
+    },
+    {
+      "epoch": 10,
+      "step": 3430,
+      "dev_bleu": 13.41,
+      "train_loss": 2.4779,
+      "epoch_min": 1.77,
+      "tok_per_sec": 20078.0
+    },
+    {
+      "epoch": 11,
+      "step": 3773,
+      "dev_bleu": 12.61,
+      "train_loss": 2.3459,
+      "epoch_min": 2.09,
+      "tok_per_sec": 17344.0
+    },
+    {
+      "epoch": 12,
+      "step": 4116,
+      "dev_bleu": 13.19,
+      "train_loss": 2.2332,
+      "epoch_min": 2.06,
+      "tok_per_sec": 17652.0
+    },
+    {
+      "epoch": 13,
+      "step": 4459,
+      "dev_bleu": 12.9,
+      "train_loss": 2.1396,
+      "epoch_min": 1.77,
+      "tok_per_sec": 19937.0
+    },
+    {
+      "epoch": 14,
+      "step": 4802,
+      "dev_bleu": 12.62,
+      "train_loss": 2.0614,
+      "epoch_min": 2.07,
+      "tok_per_sec": 17341.0
+    }
+  ],
+  "best_dev_bleu": 14.75,
+  "test_scratch_greedy": {
+    "n_sentences": 3003,
+    "bleu": 10.23,
+    "bleu_ci_95": [
+      9.86,
+      10.59
+    ],
+    "chrf": 37.27,
+    "signature": "BLEU|mixed = 10.23 39.8/14.2/6.4/3.0 (BP = 1.000 ratio = 1.018 hyp_len = 78692 ref_len = 77306)"
+  },
+  "test_scratch_beam": {
+    "n_sentences": 500,
+    "beam_size": 4,
+    "length_penalty_alpha": 0.6,
+    "bleu": 11.12,
+    "bleu_ci_95": [
+      10.12,
+      12.17
+    ],
+    "chrf": 36.71,
+    "signature": "BLEU|mixed = 11.12 43.9/16.9/8.0/3.9 (BP = 0.901 ratio = 0.906 hyp_len = 11046 ref_len = 12198)"
+  },
+  "test_pretrained_baseline": {
+    "model": "Helsinki-NLP/opus-mt-en-fr",
+    "params": 75133952,
+    "greedy_bleu": 39.45,
+    "greedy_chrf": 64.54,
+    "batched_ms_per_sent": 11.68
+  },
+  "latency": {
+    "gpu_name": "Tesla T4",
+    "greedy_batch1_ms_per_sent": 377.15,
+    "greedy_batch32_ms_per_sent": 39.46
+  },
+  "length_breakdown": {
+    "short_le_15": {
+      "count": 505,
+      "bleu": 7.66,
+      "chrf": 33.09
+    },
+    "medium_16_35": {
+      "count": 1431,
+      "bleu": 11.02,
+      "chrf": 37.21
+    },
+    "long_gt_35": {
+      "count": 1067,
+      "bleu": 9.96,
+      "chrf": 37.8
+    }
+  },
+  "sample_translations": [
+    {
+      "idx": 0,
+      "en": "Spectacular Wingsuit Jump Over Bogota",
+      "ref_fr": "Spectaculaire saut en \"wingsuit\" au-dessus de Bogota",
+      "scratch_fr": "Module de la piscine Akyslassium",
+      "opus_mt_fr": "Spectaculaire Wingsuit Jump Over Bogota"
+    },
+    {
+      "idx": 5,
+      "en": "The devices, which track every mile a motorist drives and transmit that information to bureaucrats, are at the center of a controversial attempt in Washington and state planning offices to overhaul the outdated system for funding America's major roads.",
+      "ref_fr": "Les appareils, qui enregistrent tous les miles parcourus par un automobiliste et transmettent les informations aux fonctionnaires, sont au centre d'une tentative controversée à Washington et dans les bureaux gouvernementaux de la planification de remanier le système obsolète de financement des principales routes américaines.",
+      "scratch_fr": "Il a consacré à la création d’un système de transport motorisé et d’émetteurs qui permet de renverser les grands canaux à la bureau, au centre d’un controversé, de manière à ce que les bureaux des chefs de file de l'Ouest et de la planification de l’État se forment sur les grands bâtiments en Amérique du Nord.",
+      "opus_mt_fr": "Les appareils, qui suivent chaque kilomètre un automobiliste conduit et transmet cette information aux bureaucrates, sont au centre d'une tentative controversée à Washington et les bureaux de planification de l'État pour réviser le système obsolète pour le financement des grandes routes de l'Amérique."
+    },
+    {
+      "idx": 12,
+      "en": "Thousands of motorists have already taken the black boxes, some of which have GPS monitoring, for a test drive.",
+      "ref_fr": "Des milliers d'automobilistes ont déjà embarqué ces boîtes noires, parfois équipées d'un système de surveillance par GPS, pour une virée expérimentale.",
+      "scratch_fr": "Des Théennes ont déjà suivi les nodes, dont certains ont suivi le contrôle du GPS, pour un test de conducteur.",
+      "opus_mt_fr": "Des milliers d'automobilistes ont déjà pris les boîtes noires, dont certaines ont une surveillance GPS, pour un essai."
+    },
+    {
+      "idx": 25,
+      "en": "Wonks call it a mileage-based user fee.",
+      "ref_fr": "Wonks appelle cela des frais d'utilisation au kilométrage.",
+      "scratch_fr": "Les couverts par les mers sont des feux d'usage basé sur les morts.",
+      "opus_mt_fr": "Les wonks appellent ça un frais d'utilisation basé sur le kilométrage."
+    },
+    {
+      "idx": 42,
+      "en": "The concept is not a universal hit.",
+      "ref_fr": "Le concept n'est pas un succès universel.",
+      "scratch_fr": "Le concept ne constitue pas un homme.",
+      "opus_mt_fr": "Le concept n'est pas un succès universel."
+    }
+  ]
+}
